@@ -10,10 +10,10 @@
   <title>Cuenta atrás · 30 de noviembre</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;600;800&display=swap">
   <link rel="stylesheet" href="styles.css">
 </head>
-<body>
+<body class="is-dark">
   <div class="flag" id="flag" aria-hidden="true"></div>
 
   <main class="stage">
@@ -30,7 +30,19 @@
     </section>
   </main>
 
+  <!-- Documentary story layer: chapters and slides are injected by app.js -->
+  <div class="story" id="story" aria-live="polite"></div>
+
+  <div class="mini-clock is-visible" id="miniClock" aria-hidden="true">
+    <span class="mini-clock__label">Por una nueva España</span>
+    <span class="mini-clock__time" id="miniTime">00:00:00</span>
+  </div>
+
+  <div class="progress" id="progress" aria-hidden="true"></div>
+  <button class="skip" id="skip" type="button">Saltar intro ›</button>
+
   <audio id="anthem" src="Himno-Espana-Track.mp3" autoplay loop preload="auto"></audio>
+  <script src="story.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
