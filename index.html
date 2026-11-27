@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#aa151b">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>Cuenta atrás · 30 de noviembre</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&display=swap">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="flag" id="flag" aria-hidden="true"></div>
+
+  <main class="stage">
+    <h1 class="quote" id="quote" aria-live="polite"></h1>
+
+    <section class="panel" id="panel">
+      <div class="clock" role="timer" aria-live="off">
+        <div class="unit"><span id="hours">00</span><small>Horas</small></div>
+        <span class="sep">:</span>
+        <div class="unit"><span id="mins">00</span><small>Minutos</small></div>
+        <span class="sep">:</span>
+        <div class="unit"><span id="secs">00</span><small>Segundos</small></div>
+      </div>
+    </section>
+  </main>
+
+  <audio id="anthem" src="Himno-Espana-Track.mp3" autoplay loop preload="auto"></audio>
+  <script src="app.js"></script>
+</body>
+</html>
