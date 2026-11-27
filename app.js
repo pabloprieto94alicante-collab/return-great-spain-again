@@ -145,7 +145,7 @@ function writeText(text, isLong) {
 
 function revealAll(chars) {
   for (const c of chars) c.classList.add("is-typed");
-  chars.at(-1)?.classList.add("is-current");
+  if (chars.length) chars[chars.length - 1].classList.add("is-current");
 }
 
 // Human-like rhythm: small random jitter, longer pauses after punctuation and spaces.
@@ -321,7 +321,7 @@ async function playIntro() {
       if (!isStoryStep && storySeen) showFlag();
       await setStoryVisible(isStoryStep);
       inStory = isStoryStep;
-      storySeen ||= isStoryStep;
+      if (isStoryStep) storySeen = true;
     }
 
     if (isStoryStep) {
