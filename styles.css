@@ -637,6 +637,54 @@ body {
   color: #fff;
 }
 
+/* ---------- Tap-to-start gate (only when sound is blocked) ---------- */
+
+.gate {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 1.5rem;
+  width: 100%;
+  border: 0;
+  color: #fff8e6;
+  background: #050203;
+  cursor: pointer;
+  transition: opacity 0.8s ease;
+
+  &[hidden] {
+    display: none;
+  }
+
+  &.is-leaving {
+    opacity: 0;
+    pointer-events: none;
+  }
+}
+
+.gate__title {
+  font-family: "UnifrakturMaguntia", serif;
+  font-size: clamp(3rem, 14vw, 7rem);
+  text-shadow: 0 4px 30px rgb(170 21 27 / 0.7);
+}
+
+.gate__hint {
+  font-family: "Inter", system-ui, sans-serif;
+  font-size: 0.8rem;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: var(--yellow);
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  50% {
+    opacity: 0.35;
+  }
+}
+
 /* ---------- Progress bar and skip ---------- */
 
 .progress {

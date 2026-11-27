@@ -30,6 +30,7 @@ const els = {
   progress: $("progress"),
   skip: $("skip"),
   mini: $("miniClock"),
+  gate: $("gate"),
   miniTime: $("miniTime"),
 };
 
@@ -399,7 +400,42 @@ for (const type of ["pointerdown", "touchend", "click", "keydown"]) {
 }
 els.skip.addEventListener("click", skipIntro);
 render();
-playAnthem();
-playIntro().catch(() => {
-  // Rejected sleeps mean the intro was skipped; skipIntro already set the final state.
-});
+start();
+
+function runIntro() {
+  playIntro().catch(() => {
+    // Rejected sleeps mean the intro was skipped; skipIntro already set the final state.
+  });
+}
+
+// Tries to start the anthem. Resolves to true if it is playing, false if the
+// browser blocked it. Gives up after a few seconds on slow connections.
+function tryAutoplay() {
+  const attempt = els.audio.play().then(
+    () => true,
+    () => false
+  );
+  const timeout = new Promise((resolve) => setTimeout(() => resolve(!els.audio.paused), 4000));
+  return Promise.race([attempt, timeout]);
+}
+
+// Phones block sound until the first tap. When that happens, show a tap-to-start
+// screen so the anthem, the typing sound and the intro all begin together.
+async function start() {
+  if (await tryAutoplay()) {
+    audioCtx?.resume().catch(() => {});
+    runIntro();
+    return;
+  }
+  els.gate.hidden = false;
+  els.gate.addEventListener(
+    "click",
+    () => {
+      playAnthem();
+      els.gate.classList.add("is-leaving");
+      setTimeout(() => (els.gate.hidden = true), 800);
+      runIntro();
+    },
+    { once: true }
+  );
+}
